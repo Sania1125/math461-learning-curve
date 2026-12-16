@@ -8,7 +8,7 @@
 @media(max-width:840px){header{position:static;gap:14px;padding:15px 4%}nav{width:100%;justify-content:space-between;gap:2px}nav a{padding:6px}nav a.primary{padding:6px 9px}.hero{grid-template-columns:1fr;margin-top:16px}.hero>div:first-child{padding:30px 6% 0}.hero h1{font-size:clamp(42px,9vw,68px)}.hero p{margin:16px 0;max-width:540px}.stage{min-height:clamp(280px,67vw,380px)}.strip{grid-template-columns:1fr 1fr;row-gap:14px;margin-bottom:30px}.strip a:nth-child(2){border:0}.strip a{font-size:13px;justify-content:start;padding-left:10%}.strip strong{font-size:19px}.strip svg{height:18px;width:18px}.stage .between{bottom:4%}.hero small{margin-bottom:13px}html{scroll-padding-top:15px}}
 @media(max-width:520px){.brand{font-size:22px}.brand svg{width:33px;height:33px}nav{justify-content:start;gap:4px}nav a{font-size:13px;padding:6px 7px}nav a.primary{position:absolute;right:4%;top:15px;padding:8px 14px}.hero{border-radius:18px}.hero h1{font-size:10vw}.hero p{font-size:15px}.hero a{font-size:13px;padding:10px 12px}.stage .between{font-size:12px}.stage button{padding:6px 8px;font-size:12px}.strip a{gap:6px;padding-left:6%;font-size:12px}.rail{gap:6px}.rail button{font-size:12px;padding:7px 10px}input[type=search]{width:100%}.desk{padding:16px}.title .between{display:block}.cards{gap:12px}.card{padding:18px}.plot .row{gap:5px}.plot button{font-size:13px}}
 @media(max-width:520px){nav{flex-wrap:nowrap;gap:0;justify-content:space-between;overflow-x:auto}nav a:not(.primary){font-size:12px;padding:6px 3px}header{gap:8px}.stage{margin-top:4px}.title select{width:100%}.title small{margin-bottom:9px}}
-.mini{height:122px;width:100%;margin:auto 0 0;pointer-events:none;touch-action:auto;background:radial-gradient(ellipse at center,#1b3857a6,transparent 73%),radial-gradient(#47638255 .8px,transparent 1px);background-size:auto,19px 19px}.card p{margin-bottom:10px}.card{overflow:hidden}#cardMotion{font-size:13px;padding:8px 13px} </style>
+.mini{height:122px;width:100%;margin:auto 0 0;pointer-events:none;touch-action:auto;background:radial-gradient(ellipse at center,#1b3857a6,transparent 73%),radial-gradient(#47638255 .8px,transparent 1px);background-size:auto,19px 19px}.card p{margin-bottom:10px}.card{overflow:hidden}#cardMotion{font-size:13px;padding:8px 13px} .walk{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:28px;margin:0 0 26px;padding:18px}.walkScene{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse,#142e50,#081528 85%)}.walkScene span{position:absolute;bottom:9px;left:12px;font:12px system-ui;color:#a7bed7;pointer-events:none}.walkScene canvas{height:300px;touch-action:pan-y}.walkCopy{padding:6px 14px 6px 0}.walkCopy p{min-height:5.25em;margin:0}.walkCopy h3{margin:0 0 6px}.walkCopy small{margin-bottom:4px}.walkCopy button{font-size:14px;padding:7px 12px}.walkCopy button:first-child{background:#72edd8;color:#052238;font-weight:650}#answer3{color:#ffda73;font-size:17px;margin:8px 0 14px;font-weight:600}@media(max-width:830px){.walk{grid-template-columns:1fr;gap:12px;padding:12px}.walkScene canvas{height:245px}.walkCopy{padding:4px}.walkCopy button{padding:7px 10px}.walkCopy p{min-height:6em}} </style>
 <header><a href="#home" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#70ebdb" stroke-width="1.9" fill="none"><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(35 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-35 20 20)"/><ellipse cx="20" cy="20" rx="7" ry="18" stroke="#82b8ff"/></g><circle cx="20" cy="20" r="3" fill="white"/></svg>Fieldnotes</a><nav><a href="#course">Course</a><a href="#labs">Labs</a><a href="#compare">Compare</a><a href="#tools">Tools</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a class="primary" style="border-radius:7px" href="#project">Project →</a></nav></header>
 <main id="app"></main><footer class="between"><span>Sania Irshad · BS Mathematics VII · CASPAM, BZU Multan</span><a href="#sources">Data, references & AI disclosure</a><a href="https://github.com/Sania1125/math461-learning-curve">GitHub →</a></footer>
 <script>
@@ -352,8 +352,101 @@ return [
 function parseLocal(){let temp=document.createElement('template');temp.innerHTML=$('htmlSample').value;$('cells').textContent=Array.from(temp.content.querySelectorAll('td'),o=>o.textContent).join(' · ')||'No data cells found'}
 function question(i){return `<p>${lessons[i][5]} <input type="number" step="any" aria-label="Answer ${i+1}" id="q${i}"> <button onclick="grade(${i})">Check</button><output id="g${i}"></output></p>`}
 function grade(i){$('g'+i).textContent=Math.abs($('q'+i).valueAsNumber-Number(lessons[i][6]))<.001?'Correct ✓':'Try again. Review '+lessons[i][3]}
+// Three-stage explanations for the numerical example in each topic.
+const walks=[
+['Prediction error','Read each pair as prediction → true label. Compare the two values.','Two match. The orange block marks one wrong prediction.','Divide the number of mistakes by all predictions.','1 ÷ 3 ≈ 33.3% error'],
+['Euclidean distance','Move 5 units along the first axis.','Move 12 units at a right angle to the first displacement.','The direct path is the hypotenuse. Square the lengths, add and take the square root.','√(5² + 12²) = 13'],
+['Counting matrix entries','One row represents one product.','Each product has six measured features.','Repeat that row structure for ten products. Each cube represents a single entry.','10 × 6 = 60 entries'],
+['Standardization','Locate the test observation at 10.','Subtract the training mean of 6. The gap is 4 units.','Each training standard deviation is 2 units. Count the two equal steps.','z = (10 − 6) ÷ 2 = 2'],
+['Removing duplicates','The grid contains nine rows of ten records.','Orange marks eight redundant copies. Keep one original of each record.','Remove the extra copies and count the remaining records.','90 − 8 = 82 unique records'],
+['Mean versus median','Sort the three observations from smallest to largest.','The central observation is 5. It remains the median despite the outlier.','Distribute the total of 108 equally. The tall column pulls the mean upward.','Median = 5 · Mean = 108 ÷ 3 = 36'],
+['Days of inventory','Start with 120 units. Each cube represents one unit.','Group the units into rows of 15, the expected daily demand.','Eight complete rows cover eight days if sales stay constant.','120 ÷ 15 = 8 days'],
+['Cross-validation','Measure accuracy separately on three equal-sized folds.','Add the three fold scores. Their total is 2.4.','The gold line shows their unweighted mean.','(0.7 + 0.8 + 0.9) ÷ 3 = 0.8'],
+['Local majority vote','The gold point is the new observation.','Connect it to the three neighbors. Two are orange and one is mint.','Class 1 has two of the three votes. The majority predicts class 1.','2 ÷ 3 ≈ 66.7% for class 1'],
+['Normalize the evidence','The class weights are 0.12 and 0.08. Each cube is 0.01.','Combine all twenty cubes to form the denominator of 0.20.','Twelve mint cubes belong to the first class. Divide by the combined weight.','0.12 ÷ 0.20 = 0.60'],
+['Squared error','Compare an observed target of 7 with a fitted value of 4.','The vertical gap is the residual. Subtract 4 from 7.','A square with side length 3 contains nine unit squares.','(7 − 4)² = 9'],
+['Probability and cutoff','Start at logit zero on the horizontal axis.','Follow the vertical guide to the sigmoid. The probability is 0.5.','The gold decision threshold is 0.6. The probability falls below it.','0.50 < 0.60 → class 0'],
+['Margin shortfall','The signed score reaches 0.25 on a scale of zero to one.','The target margin is 1. Measure how much is missing.','Only a positive shortfall contributes to hinge loss.','max(0, 1 − 0.25) = 0.75'],
+['Impurity of a split','The parent contains four examples from each class.','Balanced proportions give 1 − 0.5² − 0.5² = 0.5. Split by class.','Each child now contains only one class. Its squared proportions sum to one.','Child Gini = 1 − 1² − 0² = 0'],
+['Voting across trees','Each branching shape represents a separate tree.','Six trees vote yes in mint and two vote no in orange.','Count the yes votes and divide by the total number of trees.','6 ÷ 8 = 75% yes votes'],
+['Explained variance','The two principal axes have eigenvalues 9 and 1.','Total variance is the sum of the two eigenvalues.','The first component retains nine of the ten variance units.','9 ÷ (9 + 1) = 90%'],
+['Shortest path','The upper route uses edges with weights 2 and 4.','The lower route has weights 3 and 5. The numbers are costs, independent of drawn length.','Compare total path costs. The shorter route determines the graph distance.','min(2 + 4, 3 + 5) = 6'],
+['Centroid update','The assigned observations are (1, 3) and (5, 5).','Average each coordinate. The new x is 3 and the new y is 4.','The gold center is halfway between both observations.','((1+5)/2, (3+5)/2) = (3, 4)'],
+['Detection recall','There are four actual faces in this synthetic scene.','The scanner finds three. The orange outline marks the missed face.','Recall uses all actual faces in the denominator, including the missed one.','3 ÷ (3 + 1) = 75% recall']
+];
+let walkRAF,walkObserver,walkTime=0,walkRun=true,walkDrag=null,walkAngle=0,walkVisible=false;
+function walkPanel(){
+return `<section class="walk box"><div class="walkScene"><canvas id="scene3" aria-label="${walks[id][0]} in three dimensions"></canvas><span>3D · Drag to rotate</span></div><div class="walkCopy"><small>Worked example · <span id="stageNum"></span></small><h3>${walks[id][0]}</h3><p id="stageText"></p><div id="answer3"></div><div class="row"><button id="run3" onclick="walkToggle()">Pause</button><button onclick="walkSkip()">Next step →</button><button onclick="walkReset()">Replay</button></div></div></section>`}
+function walkToggle(){walkRun=!walkRun;$('run3').textContent=walkRun?'Pause':'Play'}
+function walkSkip(){if(walkRun)walkToggle();walkTime=(Math.floor(walkTime/5)+1)%3*5+3.5;drawWalk()}
+function walkReset(){walkTime=0;walkAngle=0;if(!walkRun)walkToggle();drawWalk()}
+function beginWalk(){
+ cancelAnimationFrame(walkRAF);walkObserver?.disconnect();walkVisible=false;let el=$('scene3');if(!el)return;
+ walkRun=true;walkTime=0;walkDrag=null;walkAngle=0;
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);walkDrag=e.clientX};
+ el.onpointermove=e=>{if(walkDrag!==null){walkAngle+=.012*(e.clientX-walkDrag);walkDrag=e.clientX;drawWalk()}};
+ el.onpointerup=el.onpointercancel=()=>walkDrag=null;
+ let last=0;
+ function tick(t){if(!walkVisible)return;if(t-last>32){if(walkRun&&walkDrag===null){walkTime=(walkTime+Math.min(t-last,90)/1000)%15;drawWalk()}last=t}walkRAF=requestAnimationFrame(tick)}
+ walkObserver=new IntersectionObserver(([e])=>{if(el!==$('scene3'))return;walkVisible=e.isIntersecting;cancelAnimationFrame(walkRAF);if(walkVisible){drawWalk();walkRAF=requestAnimationFrame(tick)}},{threshold:.12});walkObserver.observe(el);
+}
+function drawWalk(){
+ const el=$('scene3');if(!el)return;let w=el.clientWidth,h=el.clientHeight,c=el.getContext('2d'),d=Math.min(2,window.devicePixelRatio||1);
+ if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ let t=walkTime,k=Math.floor(t/5),u=clamp((t%5)/2,0,1),v=u*u*(3-2*u),phase=k+v;
+ if($('stageNum').textContent!=='Step '+(k+1)+' / 3'){$('stageNum').textContent='Step '+(k+1)+' / 3';$('stageText').textContent=walks[id][k+1];$('answer3').textContent=k===2?walks[id][4]:(k===0?'Identify the inputs':'Apply the rule')}
+ let yaw=walkAngle+.29*Math.sin(t*2*Math.PI/7.5),pitch=.27+.10*Math.cos(t*2*Math.PI/5),s=Math.min(w/356,h/223),A=Math.cos(yaw),B=Math.sin(yaw),C=Math.cos(pitch),D=Math.sin(pitch);
+ const mint='#69ead5',orange='#ff976c',gold='#ffda73',blue='#88bfff',white='#edf7ff',dim='#39587c';
+ function P([x,y,z=0]){let a=x*A+z*B,b=z*A-x*B,l=y*C-b*D,m=y*D+b*C,f=s*540/(540-m);return [w/2+a*f,h*.51-l*f,f,m]}
+ function line(a,b,color=dim,width=1,frac=1){let q=a.map((x,j)=>x+(b[j]-x)*frac);c.beginPath();c.moveTo(...P(a).slice(0,2));c.lineTo(...P(q).slice(0,2));c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+ let captions=[];
+ function label(o,str,col=white){captions.push([P(o),str,col])}
+ function orb(o,col=mint,r=7){let [x,y,f]=P(o);r*=f;let g=c.createRadialGradient(x-r*.35,y-r*.4,0,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.35,col);g.addColorStop(1,col+'85');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ function box([x,y,z],a,b,e,color){
+ let V=seq(8).map(i=>[x+(i&1?a:-a)/2,y+(i&2?b:0),z+(i&4?e:-e)/2]);
+ let faces=[[0,1,3,2],[4,5,7,6],[0,4,6,2],[1,5,7,3],[2,3,7,6],[0,1,5,4]];
+ faces.map((face,j)=>[face.map(i=>P(V[i])),j]).sort((a,b)=>sum(a[0].map(o=>o[3]))-sum(b[0].map(o=>o[3]))).forEach(([face,j])=>{c.beginPath();face.forEach(([u,v])=>c.lineTo(u,v));c.closePath();c.fillStyle=color;c.fill();c.fillStyle=['#00112d45','#00112d33','#00112d77','#00112d55','#ffffff22','#00112d99'][j];c.fill()})}
+ for(let i=-5;i<=5;i++)line([i*26,-65,-72],[i*26,-65,72],'#203958');for(let i=-3;i<=3;i++)line([-130,-65,i*24],[130,-65,i*24],'#203958');
+ let step1=k===0?0:k===1?v:1,step2=k===2?v:0;
+ function bars(numbers,names,scale){numbers.forEach((n,i)=>{let x=(i-(numbers.length-1)/2)*89,b=n*scale*Math.min(1,.08+phase);box([x,-56,0],39,b,32,[mint,orange,blue][i]);label([x,b-39,0],String(n));label([x,-77,0],names[i])})}
+ if(id===0||id===14||id===18){
+ let count=id===0?3:id===14?8:4;
+ seq(count).forEach(j=>{let x=(j-(count-1)/2)*(count===8?36:73),col=j<(id===14?6:count-1)?mint:orange;
+ let reached=step1*count>=j+1,color=reached?col:blue,y=7*Math.sin(t*2+j);
+ if(id===14){for(let dir of [-1,1]){line([x,42,0],[x+dir*10,18,6],color,2);orb([x+dir*10,18,6],color,3)}orb([x,42,0],color,5);box([x,-38,y],19,34,19,color)}
+ else if(id===0){box([x,-33,y],43,54,24,color);label([x,43,y],['1 → 1','0 → 0','1 → 0'][j])}
+ else{orb([x,8,y],color,23);for(let a of [-1,1])orb([x+8*a,13,y+21],'#0d2239',3);line([x-7,0,y+22],[x+7,0,y+22],'#0d2239',2);let p=[[-27,-20],[27,-20],[27,36],[-27,36]].map(([a,b])=>[x+a,b,y]);if(reached)p.forEach((a,i)=>line(a,p[(i+1)%4],color,2))}
+ if(reached)label([x,-54,0],id===14?(j<6?'Y':'N'):id===0?(j<2?'Match':'Error'):(j<3?'Hit':'Miss'),color)})}
+ if(id===1){let a=[-32,-60,0],b=[18,-60,0],q=[18,60,0];line(a,b,mint,4,Math.min(1,phase));label([-6,-78,0],'5');if(k){line(b,q,blue,4,step1);label([37,0,0],'12')}if(k===2){line(a,q,gold,4,v);label([-36,12,0],'13',gold)}orb(k===0?[-32+50*v,-60,0]:k===1?[18,-60+120*v,0]:[-32+50*v,-60+120*v,0],white,5)}
+ if([2,4,6,9,13].includes(id)){
+ let [cols,rows]=({2:[6,10],4:[10,9],6:[15,8],9:[10,2],13:[4,2]})[id],dx=Math.min(32,236/cols),dy=Math.min(35,130/rows);
+ seq(rows*cols).forEach(j=>{let a=j%cols,b=Math.floor(j/cols),x=dx*(a-(cols-1)/2),y=dy*((rows-1)/2-b),z=0,col=mint;
+ if(id===2&&j>=(k===0?1:k===1?6:6+Math.floor(v*54)))return;
+ if(id===4&&j>=82){if(step2>.94)return;col=k?orange:blue;z=step2*95;y+=step2*62}
+ if(id===6){y+=b*step1*1.4;if(k===2&&b>=Math.ceil(v*8))col=dim}
+ if(id===9){col=j<12?mint:orange;y+=(1-step1)*(j<12?14:-16)}
+ if(id===13){col=j<4?mint:orange;x+=(j<4?-68:68)*step1;y+=step1*(j<4?-17:17)}
+ box([x,y-dy*.37,z],dx*.79,dy*.76,Math.min(14,dy),col)});
+ label([0,84,0],id===2?['1 entry','6 features','10 rows × 6'][k]:id===4?['90 rows','8 duplicates','82 retained'][k]:id===6?['120 units','15 per row','8 daily groups'][k]:id===9?'0.01 per cube':'4 mint + 4 orange')}
+ if(id===3||id===12){let z=id===3?0:.25;line([-110,0,0],[110,0,0],dim,5);
+ let list=id===3?[[6,-110],[8,0],[10,110]]:[[0,-110],[.25,-55],[1,110]];
+ for(let [n,x] of list){orb([x,0,0],blue,5);label([x,-23,0],String(n))}
+ if(id===3){orb([110-220*step1,0,0],mint);if(k===2){line([-110,0,0],[110,0,0],gold,4,v);label([-55,26,0],'1 SD');label([55,26,0],'1 SD')}}
+ else{line([-110,0,0],[-55,0,0],mint,6);line([-55,0,0],[110,0,0],gold,5,step1);if(k)label([25,25,0],'0.75 gap',gold)}}
+ if(id===5){bars([3,5,100].map(n=>+(n+(36-n)*step2).toFixed(1)),['A','B','C'],1.22);if(k===1)orb([0,-49,18],gold,6)}
+ if(id===7||id===15){bars(id===7?[.7,.8,.9]:[9,1],id===7?['Fold 1','Fold 2','Fold 3']:['PC 1','PC 2'],id===7?130:13);if(k===2&&id===7)line([-127,48,24],[127,48,24],gold,2.5,v)}
+ if(id===8){let q=[0,-12,15];orb(q,gold,9);label([0,-40,15],'Query');[[-85,-10,0],[0,56,-15],[79,24,2]].forEach((o,j)=>{let col=j===1?mint:orange;line(q,o,col,2,clamp(step1*3-j,0,1));orb(o,col,9);label([o[0],o[1]+18,o[2]],j===1?'0':'1')})}
+ if(id===10){if(k<2){bars([7,4],['Actual','Fitted'],16);if(k){line([0,8,0],[0,56,0],gold,3,v);label([12,32,0],'3',gold)}}else{seq(9).forEach(j=>{if(j<=v*9)box([(j%3-1)*32,23-Math.floor(j/3)*32,0],28,28,15,mint)});label([0,73,0],'3 × 3')}}
+ if(id===11){line([-125,-60,0],[125,-60,0]);for(let j=-100;j<100;j++)line([j,-60+120*sig(j/20),0],[j+1,-60+120*sig((j+1)/20),0],mint,2);
+ line([0,-60,0],[0,0,0],white,2,step1);orb([0,-60+60*step1,0],white);label([0,-76,0],'z = 0');if(k)label([-30,-9,0],'0.5');if(k===2){line([-115,12,0],[115,12,0],gold,2,v);label([93,26,0],'0.6',gold)}}
+ if(id===16){let a=[-105,0,0],b=[105,0,0];for(let j of [0,1]){let m=[-20,j?-54:54,j?20:-20],color=j?orange:mint,f=j?step1:Math.min(1,phase);line(a,m,color,3,Math.min(1,2*f));line(m,b,color,3,Math.max(0,2*f-1));orb(m,color);if(f){label([-68,m[1]*.72,0],j?'3':'2');label([44,m[1]*.72,0],j?'5':'4')}}orb(a);orb(b);if(k===2)orb(v<.5?[-105+170*v,108*v,-40*v]:[-20+250*(v-.5),108*(1-v),-40*(1-v)],gold)}
+ if(id===17){let a=[-90,-35,0],b=[90,35,0];line(a,b,blue,2,step1);orb(a);orb(b);label([-90,-54,0],'(1, 3)');label([90,55,0],'(5, 5)');if(k){for(let j of [-1,1])orb([j*90*(1-step1),j*35*(1-step1),0],gold,7);label([0,25,0],'(3, 4)',gold)}}
+ c.font='600 13px system-ui';c.textAlign='center';for(let [[x,y],txt,color] of captions){let half=c.measureText(txt).width/2+4;c.fillStyle=color;c.fillText(txt,clamp(x,half,w-half),clamp(y+4,14,h-5))}
+}
+
 function lesson(){let [title,q,body,formula,example,,,code]=lessons[id];
-return `<section class="title"><div class="between"><small>Topic ${id+1} / ${group(id)}</small><select aria-label="Jump to topic" onchange="openModule(+this.value)">${lessons.map((l,i)=>`<option value="${i}" ${i===id?'selected':''}>${i+1}. ${l[0]}</option>`).join('')}</select></div><h1>${title}</h1><p>${q}</p></section>${id>=8?labView():'<article class="box">'+basics()+'</article>'}<div class="twocol"><div class="box"><small>Learning mechanism</small><p>${body}</p><pre>${formula}</pre><b>Worked example</b><p>${example}</p></div><div class="box"><small>Check your reasoning</small>${question(id)}<details><summary>Python / Scikit-learn</summary><p>Run in a Python notebook with scikit-learn, NumPy, pandas and lxml. X contains measurements, y holds species labels. These examples illustrate the method using separate data.</p><pre>${esc('from sklearn.datasets import load_iris\nX,y=load_iris(return_X_y=True)\n'+code.replaceAll(';','\n'))}</pre></details></div></div><div class="between"><a href="#topic-${Math.max(1,id)}">← Previous</a><a class="cta primary" href="#${id===18?'quiz':'topic-'+(id+2)}">Next →</a></div>`}
+return `<section class="title"><div class="between"><small>Topic ${id+1} / ${group(id)}</small><select aria-label="Jump to topic" onchange="openModule(+this.value)">${lessons.map((l,i)=>`<option value="${i}" ${i===id?'selected':''}>${i+1}. ${l[0]}</option>`).join('')}</select></div><h1>${title}</h1><p>${q}</p></section>${id>=8?labView():'<article class="box">'+basics()+'</article>'}<div class="twocol"><div class="box"><small>Learning mechanism</small><p>${body}</p><pre>${formula}</pre><b>Worked example</b><p>${example}</p><button onclick="$('scene3').closest('section').scrollIntoView({block:'center'});walkReset()">Watch in 3D ↓</button></div><div class="box"><small>Check your reasoning</small>${question(id)}<details><summary>Python / Scikit-learn</summary><p>Run in a Python notebook with scikit-learn, NumPy, pandas and lxml. X contains measurements, y holds species labels. These examples illustrate the method using separate data.</p><pre>${esc('from sklearn.datasets import load_iris\nX,y=load_iris(return_X_y=True)\n'+code.replaceAll(';','\n'))}</pre></details></div></div>${walkPanel()}<div class="between"><a href="#topic-${Math.max(1,id)}">← Previous</a><a class="cta primary" href="#${id===18?'quiz':'topic-'+(id+2)}">Next →</a></div>`}
 function route(){
 stop();hero=false;drag=null;zoom=1;angle=-.6;tilt=.46;seed=461;cache=null;
 let key=location.hash.slice(1)||'home',index=routes.indexOf(key);id=Number(key.split('-')[1])-1;
@@ -365,6 +458,6 @@ else if(Number.isInteger(id)&&id>=0&&id<19){three=id===16;app.innerHTML=lesson()
 else if(index>0){
 app.innerHTML='<section class="desk">'+[null,projectPage,bench,artifacts,quiz,credits][index]()+'</section>';
 if(index===1)flower();if(index===2)compare();if(index===3){clean();forecast();audit()}if(index===4){document.querySelector('.desk').insertAdjacentHTML('beforeend','<h2>Topic checks</h2>'+lessons.map((l,i)=>'<a href="#topic-'+(i+1)+'">'+l[0]+'</a>'+question(i)).join(''))}
-}else location.hash='home';animateCards();window.scrollTo(0,0)}
+}else location.hash='home';animateCards();beginWalk();window.scrollTo(0,0)}
 window.onhashchange=route;window.onresize=paint;route()
 </script></html>
