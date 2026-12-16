@@ -1,24 +1,25 @@
-# The Learning Curve
-Sania Irshad · MATH 461 · BS Mathematics VII · BZU Multan
+# Fieldnotes | MATH 461
+Sania Irshad · BS Mathematics VII · CASPAM, BZU Multan
 
-Open index.html in a recent browser. All data and scripts are embedded. For GitHub Pages place index.html, stockout.html and README.md in the repository root and publish the main branch root.
+[Open the course](https://sania1125.github.io/math461-learning-curve/)
 
-## Live demo
-1. Start with kNN. Move the query, pin the metrics and change k. Discuss votes and distance.
-2. Use the gallery to rotate the regression plane. Step through optimization and compare MSE.
-3. Compare Wine with and without scaling on the same fold. Repeat with Iris and Digits. The nearest centroid uses one mean per class. kNN stores all training examples.
-4. Open Semester project. Try petal lengths and widths of 1.4 and 0.2 cm, then 5 and 1.8 cm. Explain why the held-out result stays fixed.
-5. Open the alert audit. High accuracy can coexist with many missed stockouts.
+Keep index.html and stockout.html together. Open the first in a modern browser or serve both from the root of GitHub Pages. The main experiments work offline without API keys. The original Streamlit project requires internet access.
 
-## Reproduction and scope
-The department's MATH461_Interactive_Lab.html supplies the teaching modules and synthetic demonstrations. ChatGPT adapted that base and generated the extra tools, project, exercises and design. The face scanner uses a synthetic score. It does not recognize real faces. Python examples are for separate execution.
+## Four-minute demonstration
+1. Unroll the Swiss roll. In topic 17, switch to 2D and compare LLE and Isomap with 7 and 20 neighbors. The retention score counts original five-nearest neighbors preserved among the new five, averaged over the first 20 anchors.
+2. Open topic 9, pin the initial vote and move the query. Reset, step through the nearest points, then raise k. The running count changes while the full vote uses all k neighbors.
+3. Open topic 11. Reset the regression plane, play and pause. The 2D view subtracts the second feature contribution from the target to show the same residuals as 3D.
+4. Compare kNN with nearest centroid on Wine. Toggle standardization on the same fold. Discuss units and why one fold cannot establish a universal winner.
+5. In Project, vary the petal measurements. Explain how the held-out score differs from the prediction for one flower. Open the warehouse demo and change the delivery day from 4 to 7. Explain the consequences of false alerts and missed shortages.
 
-Data are bundled in db from sklearn.datasets load_iris, load_wine and load_digits in source order. See Datasets & credits for attribution, UCI links and CSV export. fit() partitions each class by row index within class modulo five. The flower project reserves fold zero. Four inner folds on 120 training rows select k among 1, 3, 5 and 9 by mean accuracy. Ties retain smaller k. Expected k = 1, 29/30 correct. This small ordered test is not evidence of performance on other species.
+## Technical notes
+The inline script in index.html contains the bundled data, model fitting, lesson records and UI. Start at route() for navigation, experiment() for numerical methods and paint() for projection. The simulations use seed 461. New sample increments it. Screens use synthetic 2D features unless a dataset is named. Reset rewinds the algorithm on the same sample. Pin result preserves a comparison during parameter changes.
 
-## Before submission
-Confirm permission to redistribute the department template. Add your roll number to the submission, describe your own verified contributions and disclose AI assistance. Test navigation, downloads, 3D, zoom and parameter changes on your phone and presentation computer. Submit both public URLs.
+Real datasets come from sklearn.datasets load_iris, load_wine and load_digits. Sources, attribution, CSV downloads and AI assistance are documented under Sources. The comparison uses every fifth sample within each class in source order. On Iris, reserve the first of every five, select k by four-fold validation on the remaining 120 and fit transformations inside each split. Expected k = 1 and 29/30 held-out predictions correct. Ordered folds may reflect collection order.
 
-## Seven-day warehouse demonstration
-Keep stockout.html next to index.html. This separately runnable demonstration uses seeded synthetic data, trains a logistic classifier in your browser and compares alert costs against an on-time inventory rule. Inspect the 1,800 rows with Download all scenarios. Rebuild labels by adding a shipment on day plus actual_delay, subtracting each day's sales and checking whether the running balance becomes negative. Never use the actual delay or future sales as input features.
+Run python manifold.py with NumPy and scikit-learn to reproduce roll.json. The bundled maps use these precomputed coordinates. The SVM uses finite pairwise dual optimization, the forest uses hard votes and the face scanner scores synthetic pixel tiles. These demonstrations do not establish production performance.
 
-The original supply chain repository is separate at https://github.com/Sania1125/supply-chain-stockout-risk-pipeline . Its model and results are independent of this simulation.
+The warehouse model generates 1,800 synthetic scenarios, fits logistic regression on 1,200, selects a cost-sensitive threshold on 300 and evaluates on 300. Verify a label by adding the shipment on its actual delivery day and subtracting daily demand until any negative balance occurs. Recorded future demand and realized delays are excluded from model inputs. The [original supply chain repository](https://github.com/Sania1125/supply-chain-stockout-risk-pipeline) remains independent.
+
+## Credits
+The department rubric and sample informed the scope. ChatGPT generated the new interface, teaching content, simulation code and checks. Earlier AI-assisted data tools, exercises and the warehouse demonstration were retained. Sania selected the supply chain theme and requested a separate course design. Course instructor Prof. Dr. Imran Javaid.
