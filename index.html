@@ -8,7 +8,7 @@
 @media(max-width:840px){header{position:static;gap:14px;padding:15px 4%}nav{width:100%;justify-content:space-between;gap:2px}nav a{padding:6px}nav a.primary{padding:6px 9px}.hero{grid-template-columns:1fr;margin-top:16px}.hero>div:first-child{padding:30px 6% 0}.hero h1{font-size:clamp(42px,9vw,68px)}.hero p{margin:16px 0;max-width:540px}.stage{min-height:clamp(280px,67vw,380px)}.strip{grid-template-columns:1fr 1fr;row-gap:14px;margin-bottom:30px}.strip a:nth-child(2){border:0}.strip a{font-size:13px;justify-content:start;padding-left:10%}.strip strong{font-size:19px}.strip svg{height:18px;width:18px}.stage .between{bottom:4%}.hero small{margin-bottom:13px}html{scroll-padding-top:15px}}
 @media(max-width:520px){.brand{font-size:22px}.brand svg{width:33px;height:33px}nav{justify-content:start;gap:4px}nav a{font-size:13px;padding:6px 7px}nav a.primary{position:absolute;right:4%;top:15px;padding:8px 14px}.hero{border-radius:18px}.hero h1{font-size:10vw}.hero p{font-size:15px}.hero a{font-size:13px;padding:10px 12px}.stage .between{font-size:12px}.stage button{padding:6px 8px;font-size:12px}.strip a{gap:6px;padding-left:6%;font-size:12px}.rail{gap:6px}.rail button{font-size:12px;padding:7px 10px}input[type=search]{width:100%}.desk{padding:16px}.title .between{display:block}.cards{gap:12px}.card{padding:18px}.plot .row{gap:5px}.plot button{font-size:13px}}
 @media(max-width:520px){nav{flex-wrap:nowrap;gap:0;justify-content:space-between;overflow-x:auto}nav a:not(.primary){font-size:12px;padding:6px 3px}header{gap:8px}.stage{margin-top:4px}.title select{width:100%}.title small{margin-bottom:9px}}
-</style>
+.mini{height:122px;width:100%;margin:auto 0 0;pointer-events:none;touch-action:auto;background:radial-gradient(ellipse at center,#1b3857a6,transparent 73%),radial-gradient(#47638255 .8px,transparent 1px);background-size:auto,19px 19px}.card p{margin-bottom:10px}.card{overflow:hidden}#cardMotion{font-size:13px;padding:8px 13px} </style>
 <header><a href="#home" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#70ebdb" stroke-width="1.9" fill="none"><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(35 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-35 20 20)"/><ellipse cx="20" cy="20" rx="7" ry="18" stroke="#82b8ff"/></g><circle cx="20" cy="20" r="3" fill="white"/></svg>Fieldnotes</a><nav><a href="#course">Course</a><a href="#labs">Labs</a><a href="#compare">Compare</a><a href="#tools">Tools</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a class="primary" style="border-radius:7px" href="#project">Project →</a></nav></header>
 <main id="app"></main><footer class="between"><span>Sania Irshad · BS Mathematics VII · CASPAM, BZU Multan</span><a href="#sources">Data, references & AI disclosure</a><a href="https://github.com/Sania1125/math461-learning-curve">GitHub →</a></footer>
 <script>
@@ -244,22 +244,100 @@ const icons=['M3 4h6l3 3 3-3h6v15h-6l-3 2-3-2H3z M12 7v14','M9 3h6M10 3v7L3 20h1
 function homePage(){return `<div class="hero"><div><small>MATH 461 · Sania Irshad</small><h1>Machine learning<br><em>in motion.</em></h1><p>Explore the mathematics behind 11 algorithms. Change a parameter and watch the model respond in 2D and 3D.</p><div class="row"><a class="primary" href="#labs">Explore labs →</a><a class="secondary" href="stockout.html">Warehouse demo</a></div></div><div class="stage"><canvas id="plot" aria-label="Illustrative rotating Swiss roll surface. Drag to rotate. Unroll to inspect the Isomap sample."></canvas><div class="between"><span id="visualTitle">Swiss roll · 3D</span><div class="row"><button id="spin" onclick="spinToggle()">${matchMedia('(prefers-reduced-motion: reduce)').matches?'Rotate':'Pause'}</button><button onclick="three=!three;this.textContent=three?'Unroll':'Roll up';$('spin').disabled=!three;$('visualTitle').textContent=three?'Swiss roll · 3D':'Isomap · 340 points';paint()">Unroll</button></div></div></div></div><div class="strip">${['topics','algorithm labs','real datasets','exercises'].map((s,i)=>`<a href="#${['course','labs','sources','quiz'][i]}"><svg viewBox="0 0 24 24" fill="none" stroke="${['#65ecdc','#80b8ff','#bd9cff','#ffc685'][i]}" stroke-width="1.7" stroke-linejoin="round"><path d="${icons[i]}"/></svg><strong>${[19,11,3,34][i]}</strong>${s}</a>`).join('')}</div>${directory(0)}`}
 function spinToggle(){if(timer){stop();$('spin').textContent='Rotate'}else{timer=setInterval(()=>{if(!drag&&three&&scrollY<800){angle+=.007;paint()}},45);$('spin').textContent='Pause'}}
 function thumbnail(i,tone){
-let s='',r=rng(600+i),dot=(x,y,c=tone,r=3)=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,line=(a,b,x,y,c=tone)=>s+=`<path d="M${a} ${b}L${x} ${y}" stroke="${c}" stroke-width="1.7" opacity=".8"/>`,alt='#ffac83';
-for(let x=10;x<260;x+=20)for(let y=6;y<95;y+=20)dot(x,y,'#344761',1);
-if(i===0||i===3||i===13||i===14){
-let groups=i===14?3:1;for(let g=0;g<groups;g++){
-let layers=i===13||i===14?[1,2,4]:i===3?[1,1,1,1]:[3,5,4,2],prev=[];
-layers.forEach((n,j)=>{let next=seq(n).map(k=>i>=13?[(g*240+120+((k+.5)/n-.5)*210)/groups,14+j*33]:[30+j*180/(layers.length-1),45+(k-(n-1)/2)*17]);next.forEach(([x,y],k)=>prev.forEach(([u,v],m)=>{if(i<13||m===Math.floor(k/2))line(u,v,x,y,'#487397')}));next.forEach(([x,y])=>dot(x,y,j===layers.length-1?alt:tone,i===3?10:4));prev=next})}}
-else if([2,4,5].includes(i)){for(let a=0;a<13;a++)for(let b=0;b<5;b++)s+='<rect x="'+(18+a*16)+'" y="'+(9+15*b)+'" width="13" height="12" rx="2" fill="'+(i===5&&r()<.13?alt:tone)+'" opacity="'+(.15+.85*r())+'"/>'}
-else if(i===1||i===15){line(25,80,213,14);line(120,47,100,6,alt);for(let a=0;a<38;a++){let x=r()*182+25;dot(x,86-x*.33+r()*22-11,tone,2.6)}}
-else if(i===18){for(let x of [31,101,171]){s+='<rect x="'+x+'" y="15" width="50" height="58" fill="none" stroke="'+tone+'" stroke-width="2"/>';dot(x+15,35);dot(x+35,35);line(x+15,55,x+35,55)}}
-else if([6,8,12,17].includes(i)){for(let j=0;j<54;j++){let a=r()*6.28,d=9+r()*29,k=j%3;dot(...(i===17?[[45,39],[115,57],[192,31]][k].map(v=>v+r()*40-20):[120+2.25*d*Math.cos(a),45+d*Math.sin(a)]),i===17?[tone,alt,'#b7a1ff'][k]:d<22?alt:tone,2.7)}if(i===8||i===12)s+='<ellipse cx="120" cy="45" rx="49" ry="22" fill="none" stroke="#f7de8c" stroke-dasharray="4 4"/>'}
-else if(i===16){for(let j=0;j<110;j++)dot(120+j*.88*Math.cos(j/10),45+j*.35*Math.sin(j/10),j<60?tone:alt,2)}
-else if(i===10){line(18,80,220,10);for(let j=0;j<28;j++){let x=25+r()*183;dot(x,86-.34*x+25*r()-12,alt)}}
-else{for(let j=0;j<100;j++){let x=19+j*2;dot(x,i===11?78-65*sig((j-50)/9):78-64*Math.exp(-(((j-36)/21)**2)),tone,1.5);if(i!==11)dot(x,78-54*Math.exp(-(((j-66)/18)**2)),alt,1.5)}}
-return '<svg viewBox="0 0 240 90" aria-hidden="true">'+s+'</svg>'}
+ return '<canvas class="mini" data-scene="'+i+'" data-tone="'+tone+'" aria-hidden="true"></canvas>'
+}
+let motionOn=true,miniFrame=0,miniObserver;
+function toggleCards(){
+ motionOn=!motionOn;
+ $('cardMotion').textContent=motionOn?'Pause cards':'Play cards';
+ $('cardMotion').setAttribute('aria-pressed',String(!motionOn))
+}
+function animateCards(){
+ cancelAnimationFrame(miniFrame);miniObserver?.disconnect();
+ let items=document.querySelectorAll('.mini');if(!items.length)return;
+ let active=new Set(),last=0,time=0;
+ miniObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){active.add(e.target);drawScene(e.target,time)}else active.delete(e.target)
+ }),{rootMargin:'100px'});
+ items.forEach(a=>miniObserver.observe(a));
+ let loop=now=>{
+ if(now-last>=32){if(motionOn){time+=Math.min(60,now-last)/1000;active.forEach(a=>drawScene(a,time))}last=now}
+ miniFrame=requestAnimationFrame(loop)
+ };miniFrame=requestAnimationFrame(loop)
+}
+function drawScene(el,seconds){
+ const i=+el.dataset.scene,tone=el.dataset.tone,c=el.getContext('2d'),w=el.clientWidth,h=el.clientHeight;
+ if(!w||!h)return;
+ const ratio=Math.min(2,window.devicePixelRatio||1),s=Math.min(w/266,h/121);
+ if(el.width!==Math.round(w*ratio)||el.height!==Math.round(h*ratio)){el.width=Math.round(w*ratio);el.height=Math.round(h*ratio)}
+ c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
+ const sin=Math.sin,cos=Math.cos,pi=Math.PI,t=seconds+i*.89,r=rng(311+i),peach='#ffaa77',light='#e4fff9',blue='#88abff';
+ const yaw=.52*sin(t*.98),pitch=.34+.21*cos(t*.93),A=cos(yaw),B=sin(yaw),C=cos(pitch),D=sin(pitch);
+ function project([x,y,z]){
+ let q=A*x+B*z,j=A*z-B*x,k=C*y-D*j,d=D*y+C*j,p=s*420/(420-d);
+ return [w/2+q*p,h/2+k*p,d,p]}
+ let queue=[];
+ function ball(o,color=tone,size=3){let [x,y,d,p]=project(o);queue.push([d,x,y,p*size,color])}
+ function edge(a,b,color=tone,alpha=.4,weight=1){
+ let [x,y]=project(a),[u,v]=project(b);c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.globalAlpha=alpha;c.lineWidth=weight*s;c.stroke();c.globalAlpha=1}
+ const mix=(a,b,u)=>a.map((v,j)=>v+(b[j]-v)*u);
+ function travel(a,b,u){ball(mix(a,b,u%1),light,2.4)}
+ if([0,3,13,14].includes(i)){
+ let groups=i===14?3:1;
+ for(let g=0;g<groups;g++){
+ let prev=[],layers=i===0?[3,5,4,2]:i===3?[1,1,1,1,1]:[1,2,4];
+ layers.forEach((n,j)=>{
+ let row=seq(n).map(k=>{let a=2*pi*k/n+t*1.15+j*.5;
+ return i>=13?[(g-(groups-1)/2)*78+((k+.5)/n-.5)*184/groups,(j-1)*33,16*sin(a)]:
+ i===3?[(j-2)*47,14*cos(a+j),20*sin(a+j)]:[(j-1.5)*55,36*cos(a),28*sin(a)]});
+ row.forEach((v,k)=>{prev.forEach((a,l)=>{if(i>=13&&l!==Math.floor(k/2))return;
+ edge(a,v,tone,i===0?.32:.6,1.35);if(i!==0||(k+l)%3===0)travel(a,v,t*.8+j*.28+k*.22)});
+ ball(v,j===layers.length-1?peach:tone,i===3?7:4.1)});
+ prev=row})}}
+ else if([2,4,5].includes(i)){
+ for(let a=0;a<12;a++)for(let b=0;b<5;b++){
+ let x=(a-5.5)*16,y=(b-2)*16,z=9*sin(t*2-a*.55+b*.71)+r()*9;
+ if(i===4)z+=18*Math.exp(-(((a-5.5-5*sin(t*1.6))/1.6)**2));
+ let color=i===5&&r()<.2&&sin(t*2+a)>.1?peach:tone;
+ let corners=[[-6,-6],[6,-6],[6,6],[-6,6]].map(([u,v])=>project([x+u,y+v,z]));
+ c.beginPath();corners.forEach(([u,v])=>c.lineTo(u,v));c.closePath();c.globalAlpha=clamp(.5+z*.02,.22,.98);c.fillStyle=color;c.fill();c.globalAlpha=1;
+ edge([x-6,y+6,z],[x+6,y+6,z],color,.85,1.8)}}
+ else if([1,10,15].includes(i)){
+ let slope=i===10?-.29+.14*sin(1.8*t):-.3;
+ edge([-98,-98*slope,0],[98,98*slope,0],tone,1,2.2);
+ if(i!==10)edge([0,0,0],[-13,-42,14],peach,1,2);
+ for(let j=0;j<44;j++){let x=170*r()-85,u=i===15?.53+.45*sin(t*1.9):1,y=(r()-.5)*30*u-.3*x,z=30*(r()-.5)*u;
+ let a=[x,y,z],b=[x,x*slope,0];if(i!==1)edge(a,b,peach,.44);ball(a,i===10?peach:tone,2.6)}
+ if(i===1)travel([-95,28.5,0],[95,-28.5,0],t*.42)}
+ else if(i===18){
+ for(let j=-1;j<=1;j++){
+ let x=j*68,z=j*8;for(let n=0;n<28;n++){let a=2*pi*n/28;ball([x+20*cos(a),27*sin(a),z],tone,1.6)}
+ for(let k of [-1,1])ball([x+8*k,-6,z+8],light,3);for(let n=-4;n<=4;n++)ball([x+n*2,12-n*n*.25,z+7],peach,1.6)}
+ let x=69*sin(t*1.5),P=[[-26,-34],[26,-34],[26,34],[-26,34]].map(([u,v])=>[x+u,v,14]);P.forEach((v,j)=>edge(v,P[(j+1)%4],peach,1,2))}
+ else if(i===16){
+ for(let n=0;n<85;n++){let a=4.71+n*.11,b=a+t*.72;for(let j=-3;j<=3;j++)ball([a*5*cos(b),a*2.5*sin(b),j*8],n>45?tone:blue,1.65)}}
+ else if([6,8,12,17].includes(i)){
+ let centers=[[-68,13,2],[0,-18,14],[63,15,-8]],q=[43*cos(t*1.35),22*sin(t*1.35),18*sin(t)],dots=[];
+ for(let j=0;j<72;j++){let a=j*2.4+t*.64,d=11+r()*24,k=j%3;
+ let v=i===17?centers[k].map((x,l)=>x+(r()-.5)*[36,38,38][l]):[d*2.37*cos(a),d*sin(a),i===6?(d-23)*2:28*(r()-.5)];
+ dots.push(v);ball(v,i===17?[tone,peach,blue][k]:d<22?peach:tone,2.7)}
+ if(i===8){dots.sort((a,b)=>dist(a,q)-dist(b,q)).slice(0,5).forEach(o=>edge(o,q,light,.9,1.7));ball(q,'#ffdb74',5)}
+ if(i===17)centers.forEach(o=>ball(o,light,4.6));
+ if(i===12)for(let n=0;n<80;n++){let a=n*pi/40;ball([53*cos(a),22*sin(a),0],light,1.2)}}
+ else {
+ for(let j=0;j<65;j++){let x=j*3-96;
+ if(i===7){ball([x,25-60*Math.exp(-(((x-28*sin(t))/43)**2)),18*sin(x*.1+t)],tone,2);ball([x,-25+.005*x*x,0],peach,1.7)}
+ else if(i===9){for(let k of [-1,1]){let y=28-62*Math.exp(-(((x-k*33)/37)**2));ball([x,y,k*17],k===1?tone:peach,2);if(j%3===0)edge([x,28,k*17],[x,y,k*17],k===1?tone:peach,.4)}}
+ else{ball([x,34-68*sig((x+25*sin(t*1.4))/16),0],tone,2.5);if(j%2===0)ball([x,20*sin(t*1.4),8],peach,1.4)}}}
+ queue.sort((a,b)=>a[0]-b[0]);for(let [d,x,y,size,color] of queue){
+ c.globalAlpha=clamp(.83+d*.005,.46,1);c.fillStyle=color;
+ if(size>3){c.globalAlpha*=.17;c.beginPath();c.arc(x,y,size*1.85,0,7);c.fill();c.globalAlpha=1}
+ c.beginPath();c.arc(x,y,size,0,7);c.fill();
+ if(size>3){c.fillStyle='#ffffffa1';c.beginPath();c.arc(x-size*.24,y-size*.24,size*.32,0,7);c.fill()}}
+ c.globalAlpha=1
+}
 function cards(start=0){return lessons.map(([title,q],i)=>{let tone=i<8?'#71dfd7':i<15?'#80bcff':i<18?'#b6a6ff':'#ffc379';return i<start?'':`<a class="card" style="--tone:${tone}" href="#topic-${i+1}"><small>${String(i+1).padStart(2,'0')} / ${group(i)}</small><h3>${title} →</h3><p>${q}</p>${thumbnail(i,tone)}</a>`}).join('')}
-function directory(start){return `<div class="between"><h2>${start?'Experiment gallery':'Course map'}</h2><input type="search" placeholder="Find a topic…" aria-label="Search topics" oninput="filterCards(this.value)"></div><div class="row rail">${['All','Foundations & data','Supervised','Unsupervised','Application'].slice(start?0:0).filter((v,i)=>!start||i!==1).map(v=>`<button class="${v==='All'?'active':''}" onclick="filterCards('${v}',true)">${v}</button>`).join('')}</div><p id="empty" hidden>No matches. Try a shorter search.</p><div class="cards">${cards(start)}</div>`}
+function directory(start){return `<div class="between"><h2>${start?'Experiment gallery':'Course map'}</h2><div class="row"><button id="cardMotion" aria-pressed="${!motionOn}" onclick="toggleCards()">${motionOn?'Pause cards':'Play cards'}</button><input type="search" placeholder="Find a topic…" aria-label="Search topics" oninput="filterCards(this.value)"></div></div><div class="row rail">${['All','Foundations & data','Supervised','Unsupervised','Application'].slice(start?0:0).filter((v,i)=>!start||i!==1).map(v=>`<button class="${v==='All'?'active':''}" onclick="filterCards('${v}',true)">${v}</button>`).join('')}</div><p id="empty" hidden>No matches. Try a shorter search.</p><div class="cards">${cards(start)}</div>`}
 function filterCards(s,exact=false){if(exact)document.querySelector('input[type=search]').value='';document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('active',b.textContent===(exact?s:'All')));let n=0;document.querySelectorAll('.card').forEach(a=>{a.hidden=exact?s!=='All'&&!a.querySelector('small').textContent.endsWith('/ '+s):!a.textContent.toLowerCase().includes(s.toLowerCase());if(!a.hidden)n++});$('empty').hidden=n>0}
 function basics(){
 return [
@@ -287,6 +365,6 @@ else if(Number.isInteger(id)&&id>=0&&id<19){three=id===16;app.innerHTML=lesson()
 else if(index>0){
 app.innerHTML='<section class="desk">'+[null,projectPage,bench,artifacts,quiz,credits][index]()+'</section>';
 if(index===1)flower();if(index===2)compare();if(index===3){clean();forecast();audit()}if(index===4){document.querySelector('.desk').insertAdjacentHTML('beforeend','<h2>Topic checks</h2>'+lessons.map((l,i)=>'<a href="#topic-'+(i+1)+'">'+l[0]+'</a>'+question(i)).join(''))}
-}else location.hash='home';window.scrollTo(0,0)}
+}else location.hash='home';animateCards();window.scrollTo(0,0)}
 window.onhashchange=route;window.onresize=paint;route()
 </script></html>
