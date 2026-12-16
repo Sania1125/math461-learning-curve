@@ -3,7 +3,7 @@ Sania Irshad · BS Mathematics VII · CASPAM, BZU Multan
 
 [Open the course](https://sania1125.github.io/math461-learning-curve/)
 
-Keep index.html and stockout.html together. Open the first in a modern browser or serve both from the root of GitHub Pages. The main experiments work offline without API keys. The original Streamlit project requires internet access.
+Keep the HTML, CSS and JavaScript files together. Open the first in a modern browser or serve both from the root of GitHub Pages. The main experiments work offline without API keys. The original Streamlit project requires internet access.
 
 ## Four-minute demonstration
 1. Unroll the Swiss roll. In topic 17, switch to 2D and compare LLE and Isomap with 7 and 20 neighbors. The retention score counts original five-nearest neighbors preserved among the new five, averaged over the first 20 anchors.
@@ -23,3 +23,15 @@ The warehouse model generates 1,800 synthetic scenarios, fits logistic regressio
 
 ## Credits
 The department rubric and sample informed the scope. ChatGPT generated the new interface, teaching content, simulation code and checks. Earlier AI-assisted data tools, exercises and the warehouse demonstration were retained. Sania selected the supply chain theme and requested a separate course design. Course instructor Prof. Dr. Imran Javaid.
+
+## Numerical audit
+Keep all JS and CSS files beside index.html. No Python service is needed for the user interface.
+
+- benchmark.py uses Python 3.12, NumPy 2.3.5 and scikit-learn 1.8.0. Run with python benchmark.py to regenerate predictions.json. Each string holds one digit per original row. The order is kNN (1, 5, 11, 25), nearest centroid, Gaussian NB, logistic, RBF SVM, tree and forest. The array in evaluation.js contains this JSON. Training is offline. The page recomputes all metrics from predictions and class labels.
+- evaluation.js implements the comparison and Iris audit. Class numbers start at zero. Macro scores are unweighted. For missing denominators the score is zero. The built-in Digits data include constant pixel columns. The nearest-centroid estimator can warn about zero within-class variation.
+- reasoning.js and traces.js provide derivations, baseline differences, loss curves, tree diagrams and forest votes. In topic 13 the Radius lift kernel is the dot product of (x₁, x₂, (x₁²+x₂²)/2−1).
+- practice.js processes local images with contrast features and nonmaximum suppression. Only use images you may process. The scanner does not establish a person's identity. Its scores are not calibrated. CSV processing selects one chronological numeric column, learns transformations on the first 80% rounded down and evaluates only observed test targets.
+- case.js uses fixed seed 461 results from stockout.html. Recalculate cost as false positives plus the chosen miss cost times false negatives. The default is 4. A 20% cutoff gives 175 hits, 34 false alerts and one miss on 300 simulated test cases.
+
+## Verification exercises
+For topic 11 use the default seed and pin the result. Lower the learning rate from 0.09 to 0.01. At 35 steps test MSE rises from about 0.104 to 0.234. For the warehouse decision case, set the miss cost to 1. The scheduled plan wins at 24 versus 35. In Tools load a CSV of sales 10,20,…,100. A perfect linear trend should yield zero test MAE and forecast 110 next period.
